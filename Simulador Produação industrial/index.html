@@ -1,201 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Predicta Industrial | BI</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Biblioteca de gráficos -->
+    <title>Simulador de Produção</title>
+    <link rel="stylesheet" href="estilo.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
 
-    <div class="container">
+    <div class="tudo">
+        
+        <!-- Menu -->
+        <div class="menu">
+            <h2>Industrial Plan</h2>
+            <p>Planejamento</p>
+            
+            <ul>
+                <li><a href="#" onclick="mudarTela('inicio')">Início</a></li>
+                <li><a href="#" onclick="mudarTela('simulador')">Simulador</a></li>
+                <li><a href="#" onclick="mudarTela('historico')">Histórico</a></li>
+                <li><a href="#" onclick="mudarTela('comparacao')">Comparação</a></li>
+            </ul>
+        </div>
 
-        <!-- MENU LATERAL -->
-        <aside class="sidebar">
+        <!-- Conteúdo -->
+        <div class="conteudo">
+            <h1>Simulador de Planejamento de Produção</h1>
+            <hr>
 
-            <div class="logo">
-                <h2>INDUSDATA</h2>
-                <span>INDUSTRIAL BI</span>
-            </div>
-
-            <nav>
-                <ul>
-                    <li><a href="#dashboard">Visão Geral</a></li>
-                    <li><a href="#producao">Produção</a></li>
-                    <li><a href="#energia">Energia</a></li>
-                    <li><a href="#equipamentos">Equipamentos</a></li>
-                    <li><a href="#relatorios">Relatórios</a></li>
-                </ul>
-            </nav>
-
-        </aside>
-
-
-        <!-- CONTEÚDO PRINCIPAL -->
-        <main class="main-content">
-
-            <!-- CABEÇALHO -->
-            <header class="header">
-                <div>
-                    <h1>Visão Geral</h1>
-                    <p>Painel de análise de dados industriais</p>
-                </div>
-
-                <div class="user-info">
-                    <span>Unidade Industrial</span>
-                </div>
-            </header>
-
-
-            <!-- DASHBOARD -->
-            <section id="dashboard">
-
-                <h2>Indicadores Gerais</h2>
-
-                <div class="cards">
-
-                    <div class="card">
-                        <h3>Produção Total</h3>
-                        <p id="totalProducao">12.500</p>
-                        <span>Unidades produzidas</span>
-                    </div>
-
-                    <div class="card">
-                        <h3>Produtividade</h3>
-                        <p id="produtividade">850</p>
-                        <span>Unidades por hora</span>
-                    </div>
-
-                    <div class="card">
-                        <h3>Disponibilidade</h3>
-                        <p id="disponibilidade">94%</p>
-                        <span>Tempo operacional</span>
-                    </div>
-
-                    <div class="card">
-                        <h3>Consumo Energético</h3>
-                        <p id="consumo">3.200 kWh</p>
-                        <span>Consumo total</span>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- ANÁLISE DE PRODUÇÃO -->
-            <section id="producao">
-
-                <h2>Análise de Produção</h2>
-
-                <div class="chart-container">
-                    <canvas id="productionChart"></canvas>
-                </div>
-
-            </section>
-
-
-            <!-- ANÁLISE ENERGÉTICA -->
-            <section id="energia">
-
-                <h2>Consumo Energético</h2>
-
-                <div class="chart-container">
-                    <canvas id="energyChart"></canvas>
-                </div>
-
-            </section>
-
-
-            <!-- EQUIPAMENTOS -->
-            <section id="equipamentos">
-
-                <h2>Desempenho dos Equipamentos</h2>
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>Equipamento</th>
-                            <th>Produção</th>
-                            <th>Consumo</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Motor 01</td>
-                            <td>3.500</td>
-                            <td>850 kWh</td>
-                            <td>Normal</td>
-                        </tr>
-
-                        <tr>
-                            <td>Bomba 01</td>
-                            <td>2.800</td>
-                            <td>620 kWh</td>
-                            <td>Normal</td>
-                        </tr>
-
-                        <tr>
-                            <td>Compressor 01</td>
-                            <td>2.200</td>
-                            <td>900 kWh</td>
-                            <td>Atenção</td>
-                        </tr>
-
-                        <tr>
-                            <td>Esteira 01</td>
-                            <td>4.000</td>
-                            <td>830 kWh</td>
-                            <td>Normal</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-
-            <!-- RELATÓRIOS -->
-            <section id="relatorios">
-
-                <h2>Relatórios</h2>
-
-                <p>
-                    Consulte os indicadores e o desempenho
-                    operacional da unidade industrial.
-                </p>
-
-                <button id="generateReport">
-                    Gerar relatório
-                </button>
-
-            </section>
-
-        </main>
-
-    </div>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="js/data.js"></script>
-    <script src="js/indicators.js"></script>
-    <script src="js/charts.js"></script>
-    <script src="js/filters.js"></script>
-    <script src="js/script.js"></script>
-
-</body>
-</html>
+           
