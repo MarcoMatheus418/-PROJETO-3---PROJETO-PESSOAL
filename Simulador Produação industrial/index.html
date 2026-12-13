@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulador de Produção</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
   <header>
@@ -15,6 +15,14 @@
   <main>
     <section id="formulario">
       <h2>Dados do pedido</h2>
+
+      <label for="produto">Produto</label>
+      <select id="produto">
+        <option value="">Selecione o produto</option>
+        <option value="tampa">Tampas plásticas (injeção)</option>
+        <option value="parafuso">Parafusos (usinagem CNC)</option>
+        <option value="engrenagem">Engrenagens (usinagem)</option>
+      </select>
 
       <label for="pedido">Quantidade do pedido (peças)</label>
       <input type="number" id="pedido" placeholder="Ex: 10000">
@@ -74,6 +82,6 @@
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
