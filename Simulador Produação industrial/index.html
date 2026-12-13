@@ -1,32 +1,79 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Produção</title>
-    <link rel="stylesheet" href="estilo.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Produção</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header>
+    <h1>Simulador de Planejamento de Produção</h1>
+    <p>Descubra se a fábrica consegue entregar o pedido no prazo e o que mudar se não conseguir.</p>
+  </header>
 
-    <div class="tudo">
-        
-        <!-- Menu -->
-        <div class="menu">
-            <h2>Industrial Plan</h2>
-            <p>Planejamento</p>
-            
-            <ul>
-                <li><a href="#" onclick="mudarTela('inicio')">Início</a></li>
-                <li><a href="#" onclick="mudarTela('simulador')">Simulador</a></li>
-                <li><a href="#" onclick="mudarTela('historico')">Histórico</a></li>
-                <li><a href="#" onclick="mudarTela('comparacao')">Comparação</a></li>
-            </ul>
-        </div>
+  <main>
+    <section id="formulario">
+      <h2>Dados do pedido</h2>
 
-        <!-- Conteúdo -->
-        <div class="conteudo">
-            <h1>Simulador de Planejamento de Produção</h1>
-            <hr>
+      <label for="pedido">Quantidade do pedido (peças)</label>
+      <input type="number" id="pedido" placeholder="Ex: 10000">
 
-           
+      <label for="producao">Produção por máquina (peças/hora)</label>
+      <input type="number" id="producao" placeholder="Ex: 100">
+
+      <label for="maquinas">Máquinas disponíveis</label>
+      <input type="number" id="maquinas" placeholder="Ex: 3">
+
+      <label for="horas">Horas de trabalho por dia</label>
+      <input type="number" id="horas" placeholder="Ex: 8">
+
+      <label for="eficiencia">Eficiência das máquinas (%)</label>
+      <input type="number" id="eficiencia" placeholder="Ex: 85">
+
+      <label for="dias">Dias disponíveis até a entrega</label>
+      <input type="number" id="dias" placeholder="Ex: 5">
+
+      <p id="mensagem-erro"></p>
+
+      <div class="botoes">
+        <button id="btn-calcular">Calcular</button>
+        <button id="btn-exemplo">Carregar exemplo</button>
+        <button id="btn-limpar">Limpar</button>
+      </div>
+    </section>
+
+    <section id="resultado">
+      <h2>Resultado</h2>
+
+      <div id="situacao">Preencha os dados e clique em Calcular.</div>
+
+      <div class="card">
+        <span>Capacidade diária</span>
+        <strong id="res-capacidade">-</strong>
+      </div>
+
+      <div class="card">
+        <span>Dias necessários</span>
+        <strong id="res-prazo">-</strong>
+      </div>
+
+      <div class="card">
+        <span>Capacidade até a entrega</span>
+        <strong id="res-total">-</strong>
+      </div>
+
+      <div id="como-resolver">
+        <h3>Como resolver</h3>
+        <ul>
+          <li id="sol-maquinas"></li>
+          <li id="sol-horas"></li>
+          <li id="sol-dias"></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
