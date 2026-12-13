@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos | PlanProd</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- Menu lateral -->
+  <aside id="menu">
+    <div class="logo">Plan<span>Prod</span></div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="produtos.html" class="ativo">Produtos</a>
+      <a href="historico.html">Histórico</a>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo da página -->
+  <div id="conteudo">
+    <header id="topo">
+      <h1>Produtos</h1>
+      <p>Catálogo de peças com dados de produção e custos</p>
+    </header>
+
+    <main>
+      <section class="painel" id="form-produto">
+        <h2>Nova peça</h2>
+
+        <label for="nome">Nome da peça</label>
+        <input type="text" id="nome" placeholder="Ex: Flange de aço Ø80 mm">
+
+        <label for="especificacao">Especificação (dimensões e características)</label>
+        <input type="text" id="especificacao" placeholder="Ex: Flange Ø80 mm, 10 mm de espessura, 4 furos">
+
+        <label for="processo">Processo de fabricação</label>
+        <input type="text" id="processo" placeholder="Ex: Torno CNC">
+
+        <label for="material">Material</label>
+        <input type="text" id="material" placeholder="Ex: Aço SAE 1020">
+
+        <label for="material-kg">Material por peça (kg)</label>
+        <input type="number" step="any" id="material-kg" placeholder="Ex: 0.5">
+
+        <label for="preco-material">Preço do material (R$/kg)</label>
+        <input type="number" step="any" id="preco-material" placeholder="Ex: 10.30">
+
+        <label for="ciclo">Tempo de ciclo por peça (segundos)</label>
+        <input type="number" step="any" id="ciclo" placeholder="Ex: 60">
+
+        <label for="refugo">Taxa de refugo (% de peças com defeito)</label>
+        <input type="number" step="any" id="refugo" placeholder="Ex: 2 (use 0 se não houver refugo)">
+
+        <label for="operadores">Operadores por máquina</label>
+        <input type="number" step="any" id="operadores" placeholder="Ex: 1 (ou 0.5 se um operador atende 2 máquinas)">
+
+        <label for="custo-mo">Custo da mão de obra (R$/hora por operador)</label>
+        <input type="number" step="any" id="custo-mo" placeholder="Ex: 36">
+
+        <label for="custo-maquina">Custo da máquina (R$/hora)</label>
+        <input type="number" step="any" id="custo-maquina" placeholder="Ex: 60">
+
+        <p id="mensagem-erro"></p>
+
+        <div class="botoes">
+          <button id="btn-adicionar">Adicionar</button>
+          <button id="btn-restaurar" class="secundario">Restaurar padrão</button>
+        </div>
+      </section>
+
+      <section class="painel" id="lista-produtos">
+        <h2>Peças cadastradas</h2>
+
+        <p class="texto">
+          Valores de referência ilustrativos, baseados em dados públicos e editáveis.
+          Passe o mouse sobre o nome da peça para ver a especificação.
+          O custo por peça considera produção a 100% de eficiência e sem refugo.
+        </p>
+
+        <div class="tabela-rolagem">
+          <table>
+            <thead>
+              <tr>
+                <th>Peça</th>
+                <th>Processo</th>
+                <th>Material</th>
+                <th>Ciclo</th>
+                <th>Peças/hora</th>
+                <th>Refugo</th>
+                <th>Custo/peça</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela">
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/produtos.js"></script>
+</body>
+</html>

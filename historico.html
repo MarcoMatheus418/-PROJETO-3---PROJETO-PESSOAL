@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico | PlanProd</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- Menu lateral -->
+  <aside id="menu">
+    <div class="logo">Plan<span>Prod</span></div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="historico.html" class="ativo">Histórico</a>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo da página -->
+  <div id="conteudo">
+    <header id="topo">
+      <h1>Histórico</h1>
+      <p>Simulações realizadas neste navegador</p>
+    </header>
+
+    <main>
+      <section class="painel" id="painel-historico">
+        <h2>Simulações realizadas</h2>
+
+        <div class="indicadores">
+          <div class="indicador">
+            <span>Total de simulações</span>
+            <strong id="total">0</strong>
+          </div>
+          <div class="indicador">
+            <span>Pedidos viáveis</span>
+            <strong id="total-viaveis">0</strong>
+          </div>
+          <div class="indicador">
+            <span>Pedidos inviáveis</span>
+            <strong id="total-inviaveis">0</strong>
+          </div>
+        </div>
+
+        <div class="botoes">
+          <button id="btn-limpar-historico" class="secundario">Limpar histórico</button>
+        </div>
+
+        <div class="tabela-rolagem">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Peça</th>
+                <th>Pedido</th>
+                <th>Máquinas</th>
+                <th>Prazo (dias)</th>
+                <th>Custo total</th>
+                <th>Resultado</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela">
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/historico.js"></script>
+</body>
+</html>

@@ -3,85 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador de Produção</title>
+  <title>Início | PlanProd</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <header>
-    <h1>Simulador de Planejamento de Produção</h1>
-    <p>Descubra se a fábrica consegue entregar o pedido no prazo e o que mudar se não conseguir.</p>
-  </header>
 
-  <main>
-    <section id="formulario">
-      <h2>Dados do pedido</h2>
+  <!-- Menu lateral -->
+  <aside id="menu">
+    <div class="logo">Plan<span>Prod</span></div>
+    <nav>
+      <a href="index.html" class="ativo">Início</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="historico.html">Histórico</a>
+    </nav>
+  </aside>
 
-      <label for="produto">Produto</label>
-      <select id="produto">
-        <option value="">Selecione o produto</option>
-        <option value="tampa">Tampas plásticas (injeção)</option>
-        <option value="parafuso">Parafusos (usinagem CNC)</option>
-        <option value="engrenagem">Engrenagens (usinagem)</option>
-      </select>
+  <!-- Conteúdo da página -->
+  <div id="conteudo">
+    <header id="topo">
+      <h1>Início</h1>
+      <p>Visão geral do sistema</p>
+    </header>
 
-      <label for="pedido">Quantidade do pedido (peças)</label>
-      <input type="number" id="pedido" placeholder="Ex: 10000">
+    <main class="coluna">
 
-      <label for="producao">Produção por máquina (peças/hora)</label>
-      <input type="number" id="producao" placeholder="Ex: 100">
+      <section class="painel" id="boas-vindas">
+        <h2>Bem-vindo ao PlanProd</h2>
+        <p class="texto">
+          O PlanProd é um simulador de planejamento de produção industrial.
+          Você escolhe uma peça do catálogo, informa a quantidade do pedido,
+          as máquinas disponíveis e o prazo de entrega, e o sistema calcula
+          se a fábrica consegue cumprir o pedido e quanto ele vai custar.
+          Se não conseguir cumprir, mostra o que precisa mudar.
+        </p>
 
-      <label for="maquinas">Máquinas disponíveis</label>
-      <input type="number" id="maquinas" placeholder="Ex: 3">
+        <div class="indicadores">
+          <div class="indicador">
+            <span>Simulações realizadas</span>
+            <strong id="total">0</strong>
+          </div>
+          <div class="indicador">
+            <span>Peças cadastradas</span>
+            <strong id="total-produtos">0</strong>
+          </div>
+          <div class="indicador">
+            <span>Última simulação</span>
+            <strong id="ultimo-resultado">-</strong>
+          </div>
+        </div>
 
-      <label for="horas">Horas de trabalho por dia</label>
-      <input type="number" id="horas" placeholder="Ex: 8">
+        <div class="botoes">
+          <a href="simulador.html" class="botao-link">Iniciar simulação</a>
+        </div>
+      </section>
 
-      <label for="eficiencia">Eficiência das máquinas (%)</label>
-      <input type="number" id="eficiencia" placeholder="Ex: 85">
+      <div class="linha">
+        <section class="painel" id="ultima">
+          <h2>Última simulação</h2>
 
-      <label for="dias">Dias disponíveis até a entrega</label>
-      <input type="number" id="dias" placeholder="Ex: 5">
+          <p class="texto" id="ultima-vazia">
+            Nenhuma simulação feita ainda. Vá ao Simulador e clique em Calcular.
+          </p>
 
-      <p id="mensagem-erro"></p>
+          <ul class="detalhes" id="ultima-detalhes">
+            <li><span>Data</span><strong id="ult-data"></strong></li>
+            <li><span>Peça</span><strong id="ult-produto"></strong></li>
+            <li><span>Pedido</span><strong id="ult-pedido"></strong></li>
+            <li><span>Máquinas</span><strong id="ult-maquinas"></strong></li>
+            <li><span>Prazo disponível</span><strong id="ult-dias"></strong></li>
+            <li><span>Custo total</span><strong id="ult-custo"></strong></li>
+            <li><span>Resultado</span><strong id="ult-resultado"></strong></li>
+          </ul>
+        </section>
 
-      <div class="botoes">
-        <button id="btn-calcular">Calcular</button>
-        <button id="btn-exemplo">Carregar exemplo</button>
-        <button id="btn-limpar">Limpar</button>
+        <section class="painel" id="como-funciona">
+          <h2>Como funciona</h2>
+
+          <ol class="passos">
+            <li>Confira ou cadastre as peças na página Produtos.</li>
+            <li>No Simulador, escolha a peça e veja a ficha técnica dela.</li>
+            <li>Informe pedido, máquinas, horas por dia, eficiência, prazo e operadores.</li>
+            <li>Clique em Calcular: o sistema mostra se o pedido é viável e os custos.</li>
+            <li>Se não for viável, veja as sugestões em "Como resolver".</li>
+            <li>Consulte o Histórico para comparar as simulações.</li>
+          </ol>
+
+          <h3>Fórmulas utilizadas</h3>
+          <p class="formula">Peças por hora = 3600 ÷ tempo de ciclo (segundos)</p>
+          <p class="formula">Capacidade diária = máquinas × peças/hora × horas por dia × eficiência</p>
+          <p class="formula">Dias necessários = pedido ÷ capacidade diária (arredondado para cima)</p>
+          <p class="formula">Horas de máquina = pedido × ciclo ÷ 3600 ÷ eficiência</p>
+          <p class="formula">Custo total = material + mão de obra + máquinas</p>
+          <p class="formula">Viável quando a capacidade até a entrega é maior ou igual ao pedido</p>
+        </section>
       </div>
-    </section>
 
-    <section id="resultado">
-      <h2>Resultado</h2>
+    </main>
+  </div>
 
-      <div id="situacao">Preencha os dados e clique em Calcular.</div>
-
-      <div class="card">
-        <span>Capacidade diária</span>
-        <strong id="res-capacidade">-</strong>
-      </div>
-
-      <div class="card">
-        <span>Dias necessários</span>
-        <strong id="res-prazo">-</strong>
-      </div>
-
-      <div class="card">
-        <span>Capacidade até a entrega</span>
-        <strong id="res-total">-</strong>
-      </div>
-
-      <div id="como-resolver">
-        <h3>Como resolver</h3>
-        <ul>
-          <li id="sol-maquinas"></li>
-          <li id="sol-horas"></li>
-          <li id="sol-dias"></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <script src="js/script.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

@@ -1,128 +1,602 @@
-/* Configuração geral */
+/* PALETA DE CORES (se quiser personalizar, troque os códigos aqui)
+   Menu lateral ........ #0f1b2d (azul-marinho escuro)
+   Destaque ............ #f59e0b (âmbar)
+   Botão principal ..... #1d4ed8 (azul)
+   Fundo da página ..... #f1f5f9 (cinza azulado claro)
+   Bordas .............. #e2e8f0
+   Texto principal ..... #0f172a
+   Texto secundário .... #64748b
+   Sucesso ............. #16a34a  |  Erro ............. #dc2626
+*/
+
+/* ---------- CONFIGURAÇÃO GERAL ---------- */
 * {
   box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f2f5;
   margin: 0;
-  color: #333;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
 }
 
-/* Cabeçalho */
-header {
-  background-color: #1f3a5f;
+/* ---------- MENU LATERAL ---------- */
+#menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 230px;
+  height: 100%;
+  background-color: #0f1b2d;
+  padding-top: 0;
+}
+
+.logo {
   color: white;
+  font-size: 22px;
+  font-weight: bold;
   text-align: center;
-  padding: 20px;
+  padding: 22px 0;
+  margin-bottom: 15px;
+  background-color: #0b1524;
+  border-bottom: 1px solid #1e2d45;
 }
 
-header h1 {
-  margin: 0 0 8px 0;
+.logo span {
+  color: #f59e0b;
 }
 
-/* Área principal: formulário de um lado e resultado do outro */
+#menu a {
+  display: block;
+  padding: 14px 22px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 15px;
+  border-left: 4px solid transparent;
+}
+
+#menu a:hover {
+  background-color: #17263d;
+  color: white;
+}
+
+/* Página atual destacada */
+#menu a.ativo {
+  background-color: #1a2b45;
+  color: white;
+  border-left-color: #f59e0b;
+}
+
+/* ---------- ÁREA DE CONTEÚDO ---------- */
+#conteudo {
+  margin-left: 230px;
+}
+
+#topo {
+  background-color: white;
+  padding: 18px 30px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+#topo h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+#topo p {
+  margin: 4px 0 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
 main {
   display: flex;
   gap: 20px;
-  max-width: 900px;
-  margin: 20px auto;
-  padding: 0 15px;
+  padding: 25px 30px;
+  align-items: flex-start;
 }
 
-section {
-  background-color: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+/* Painéis brancos */
+.painel {
   flex: 1;
+  background-color: white;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
-/* Formulário */
+.painel h2 {
+  margin: 0 0 15px 0;
+  padding-left: 10px;
+  font-size: 17px;
+  border-left: 4px solid #f59e0b;
+}
+
+/* ---------- FORMULÁRIOS ---------- */
 label {
   display: block;
-  margin-top: 12px;
-  font-weight: bold;
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #334155;
 }
 
 input, select {
   width: 100%;
-  padding: 8px;
+  padding: 9px 10px;
   margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 15px;
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
 }
 
 #mensagem-erro {
-  color: red;
+  color: #dc2626;
+  font-size: 14px;
   margin-top: 10px;
 }
 
-/* Botões */
+/* ---------- BOTÕES ---------- */
 .botoes {
-  margin-top: 15px;
+  margin-top: 18px;
 }
 
 button {
-  padding: 10px 15px;
-  border: none;
-  border-radius: 4px;
-  background-color: #1f3a5f;
+  padding: 10px 16px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+  border: 1px solid #1d4ed8;
+  border-radius: 5px;
+  background-color: #1d4ed8;
   color: white;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 button:hover {
-  background-color: #2f5a94;
+  background-color: #1e40af;
+  border-color: #1e40af;
 }
 
-/* Cards do resultado */
-.card {
-  background-color: #f0f2f5;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 6px;
+button.secundario {
+  background-color: white;
+  border-color: #cbd5e1;
+  color: #334155;
 }
 
-.card span {
-  display: block;
+button.secundario:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Botão de excluir (nas tabelas) */
+button.excluir {
+  margin: 0;
+  padding: 5px 10px;
+  font-size: 13px;
+  background-color: white;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+button.excluir:hover {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+}
+
+/* Link com aparência de botão (usado na página Início) */
+.botao-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 5px;
+  background-color: #1d4ed8;
+  color: white;
   font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.card strong {
-  font-size: 22px;
+.botao-link:hover {
+  background-color: #1e40af;
 }
 
-/* Caixa que diz se o pedido é viável ou não */
+/* ---------- PÁGINA DO SIMULADOR ---------- */
+
+/* Caixa de situação: neutra, viável ou inviável */
 #situacao {
   padding: 15px;
   border-radius: 6px;
-  background-color: #e0e0e0;
-  font-weight: bold;
+  background-color: #f1f5f9;
+  color: #475569;
+  border-left: 5px solid #94a3b8;
+  font-weight: 600;
 }
 
 #situacao.viavel {
-  background-color: #c8f0c8;
-  color: #1b5e20;
+  background-color: #dcfce7;
+  color: #166534;
+  border-left-color: #16a34a;
 }
 
 #situacao.inviavel {
-  background-color: #f7c6c6;
-  color: #8b0000;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-left-color: #dc2626;
 }
 
-/* Escondido no começo, o JavaScript mostra depois */
-#como-resolver {
-  display: none;
+/* Indicadores (também usados no Histórico e no Início) */
+.indicadores {
+  display: flex;
+  gap: 10px;
   margin-top: 15px;
 }
 
-/* Celular: coloca um embaixo do outro */
-@media (max-width: 700px) {
+.indicador {
+  flex: 1;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #1d4ed8;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+/* Cada indicador com uma cor de topo diferente */
+.indicador:nth-child(2) {
+  border-top-color: #f59e0b;
+}
+
+.indicador:nth-child(3) {
+  border-top-color: #0d9488;
+}
+
+.indicador span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.indicador strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 19px;
+  color: #0f172a;
+}
+
+/* Barra de progresso */
+#area-barra {
+  margin-top: 22px;
+  font-size: 14px;
+  color: #475569;
+}
+
+#barra-fundo {
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  height: 18px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+#barra {
+  height: 100%;
+  width: 0%;
+  background-color: #94a3b8;
+  transition: width 0.5s;
+}
+
+#barra.ok {
+  background-color: #16a34a;
+}
+
+#barra.falha {
+  background-color: #dc2626;
+}
+
+/* Caixa "Como resolver": escondida no começo, o JavaScript mostra depois */
+#como-resolver {
+  display: none;
+  margin-top: 22px;
+  padding: 15px 18px;
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #f59e0b;
+  border-radius: 6px;
+}
+
+#como-resolver h3 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  color: #92400e;
+}
+
+#como-resolver ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #451a03;
+  font-size: 14px;
+}
+
+#como-resolver li {
+  margin-bottom: 6px;
+}
+
+/* ---------- SIMULADOR: FICHA, AJUSTES, CUSTOS E DESPERDÍCIO ---------- */
+
+/* Ficha técnica da peça escolhida */
+#ficha {
+  margin-top: 15px;
+  padding: 4px 15px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 6px;
+}
+
+#ficha li:last-child,
+#lista-custos li:last-child,
+#lista-desperdicio li:last-child {
+  border-bottom: none;
+}
+
+/* Área "Ajustar custos" que abre e fecha */
+#ajuste-custos {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+#ajuste-custos summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+}
+
+#ajuste-custos .texto {
+  margin-top: 10px;
+}
+
+/* Blocos de resultado: escondidos até calcular */
+#area-custos,
+#area-desperdicio,
+#area-cenarios {
+  display: none;
+  margin-top: 22px;
+}
+
+#area-custos h3,
+#area-desperdicio h3,
+#area-cenarios h3 {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+}
+
+#lista-custos,
+#lista-desperdicio {
+  display: block;
+}
+
+#lista-custos li.total,
+#lista-desperdicio li.total {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Valores de perda em vermelho */
+.detalhes li.perda strong {
+  color: #b91c1c;
+}
+
+#area-desperdicio .texto,
+#area-cenarios .texto {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* Comparação de cenários */
+#cenario-conclusao {
+  margin: 0 0 12px 0;
+  padding: 10px 12px;
+  background-color: #eff6ff;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 4px;
+  color: #1e3a8a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Linha do melhor cenário */
+tr.melhor td,
+tr.melhor:hover td {
+  background-color: #dcfce7;
+  font-weight: 600;
+}
+
+/* ---------- TABELAS ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  background-color: #0f1b2d;
+  color: white;
+  padding: 10px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* ---------- PÁGINA DE PRODUTOS ---------- */
+#form-produto {
+  flex: 1;
+}
+
+#lista-produtos {
+  flex: 2;
+}
+
+/* ---------- PÁGINA DE HISTÓRICO ---------- */
+#painel-historico .indicadores {
+  margin-bottom: 20px;
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+/* Etiquetas de resultado */
+.etiqueta {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.etiqueta.viavel {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.etiqueta.inviavel {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---------- PÁGINA INÍCIO ---------- */
+
+/* Painéis um embaixo do outro */
+main.coluna {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+main.coluna > .painel {
+  flex: none;
+}
+
+/* Dois painéis lado a lado */
+.linha {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.texto {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Lista de detalhes (última simulação, ficha da peça, custos) */
+.detalhes {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.detalhes li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.detalhes li span {
+  color: #64748b;
+}
+
+.detalhes li strong {
+  margin-left: 15px;
+  text-align: right;
+}
+
+/* Passos e fórmulas */
+.passos {
+  margin: 0 0 20px 0;
+  padding-left: 20px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#como-funciona h3 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+}
+
+.formula {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background-color: #f8fafc;
+  border-left: 3px solid #1d4ed8;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+/* ---------- TELAS MENORES ---------- */
+@media (max-width: 900px) {
   main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 700px) {
+  #menu {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  #menu a {
+    display: inline-block;
+  }
+
+  #conteudo {
+    margin-left: 0;
+  }
+
+  .indicadores {
     flex-direction: column;
   }
 }

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador | PlanProd</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- Menu lateral -->
+  <aside id="menu">
+    <div class="logo">Plan<span>Prod</span></div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="simulador.html" class="ativo">Simulador</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="historico.html">Histórico</a>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo da página -->
+  <div id="conteudo">
+    <header id="topo">
+      <h1>Simulador</h1>
+      <p>Planejamento de produção industrial</p>
+    </header>
+
+    <main>
+      <section class="painel" id="formulario">
+        <h2>Dados do pedido</h2>
+
+        <label for="produto">Peça</label>
+        <select id="produto">
+          <option value="">Selecione a peça</option>
+        </select>
+
+        <!-- Ficha técnica: aparece quando uma peça é escolhida -->
+        <ul class="detalhes" id="ficha">
+          <li><span>Especificação</span><strong id="ficha-especificacao"></strong></li>
+          <li><span>Processo</span><strong id="ficha-processo"></strong></li>
+          <li><span>Material</span><strong id="ficha-material"></strong></li>
+          <li><span>Material por peça</span><strong id="ficha-material-kg"></strong></li>
+          <li><span>Tempo de ciclo</span><strong id="ficha-ciclo"></strong></li>
+          <li><span>Produção por máquina</span><strong id="ficha-taxa"></strong></li>
+          <li><span>Taxa de refugo</span><strong id="ficha-refugo"></strong></li>
+        </ul>
+
+        <label for="pedido">Quantidade do pedido (peças boas)</label>
+        <input type="number" id="pedido" placeholder="Ex: 2000">
+
+        <label for="maquinas">Máquinas disponíveis</label>
+        <input type="number" id="maquinas" placeholder="Ex: 5">
+
+        <label for="horas">Horas de trabalho por dia</label>
+        <input type="number" id="horas" placeholder="Ex: 8">
+
+        <label for="eficiencia">Eficiência das máquinas (%)</label>
+        <input type="number" id="eficiencia" placeholder="Ex: 85">
+
+        <label for="dias">Dias disponíveis até a entrega</label>
+        <input type="number" id="dias" placeholder="Ex: 5">
+
+        <label for="operadores">Operadores por máquina</label>
+        <input type="number" step="any" id="operadores" placeholder="Ex: 1">
+
+        <!-- Área que abre e fecha -->
+        <details id="ajuste-custos">
+          <summary>Ajustar custos, ciclo e refugo (opcional)</summary>
+          <p class="texto">
+            Os valores vêm preenchidos pela peça escolhida.
+            Altere se quiser usar os da sua fábrica.
+          </p>
+
+          <label for="ciclo">Tempo de ciclo por peça (segundos)</label>
+          <input type="number" step="any" id="ciclo">
+
+          <label for="refugo">Taxa de refugo (% de peças com defeito)</label>
+          <input type="number" step="any" id="refugo">
+
+          <label for="preco-material">Preço do material (R$/kg)</label>
+          <input type="number" step="any" id="preco-material">
+
+          <label for="custo-mo">Mão de obra (R$/hora por operador)</label>
+          <input type="number" step="any" id="custo-mo">
+
+          <label for="custo-maquina">Custo da máquina (R$/hora)</label>
+          <input type="number" step="any" id="custo-maquina">
+        </details>
+
+        <p id="mensagem-erro"></p>
+
+        <div class="botoes">
+          <button id="btn-calcular">Calcular</button>
+          <button id="btn-exemplo" class="secundario">Carregar exemplo</button>
+          <button id="btn-limpar" class="secundario">Limpar</button>
+        </div>
+      </section>
+
+      <section class="painel" id="resultado">
+        <h2>Resultado</h2>
+
+        <div id="situacao">Preencha os dados e clique em Calcular.</div>
+
+        <div class="indicadores">
+          <div class="indicador">
+            <span>Capacidade diária</span>
+            <strong id="res-capacidade">-</strong>
+          </div>
+          <div class="indicador">
+            <span>Dias necessários</span>
+            <strong id="res-prazo">-</strong>
+          </div>
+          <div class="indicador">
+            <span>Capacidade até a entrega</span>
+            <strong id="res-total">-</strong>
+          </div>
+        </div>
+
+        <div id="area-barra">
+          <span id="barra-texto">Capacidade em relação à produção necessária</span>
+          <div id="barra-fundo">
+            <div id="barra"></div>
+          </div>
+        </div>
+
+        <div id="como-resolver">
+          <h3>Como resolver</h3>
+          <ul>
+            <li id="sol-maquinas"></li>
+            <li id="sol-horas"></li>
+            <li id="sol-dias"></li>
+          </ul>
+        </div>
+
+        <div id="area-custos">
+          <h3>Custos do pedido</h3>
+          <ul class="detalhes" id="lista-custos">
+            <li><span>Material</span><strong id="res-material">-</strong></li>
+            <li><span>Mão de obra</span><strong id="res-mo">-</strong></li>
+            <li><span>Máquinas</span><strong id="res-maquina">-</strong></li>
+            <li class="total"><span>Custo total do pedido</span><strong id="res-custo-total">-</strong></li>
+            <li><span>Custo por peça boa</span><strong id="res-custo-peca">-</strong></li>
+            <li><span>Horas de máquina (total)</span><strong id="res-horas-maquina">-</strong></li>
+            <li><span>Tempo de produção com as máquinas informadas</span><strong id="res-tempo">-</strong></li>
+          </ul>
+        </div>
+
+        <div id="area-desperdicio">
+          <h3>Análise de desperdício</h3>
+          <ul class="detalhes" id="lista-desperdicio">
+            <li><span>Peças boas pedidas</span><strong id="des-boas">-</strong></li>
+            <li><span>Peças a produzir (com defeitos esperados)</span><strong id="des-produzir">-</strong></li>
+            <li class="perda"><span>Peças perdidas por defeito</span><strong id="des-perdidas">-</strong></li>
+            <li class="perda"><span>Custo da perda por defeito</span><strong id="des-custo-perda">-</strong></li>
+            <li><span>Horas de máquina ociosas</span><strong id="des-horas-ociosas">-</strong></li>
+            <li class="perda"><span>Custo da ociosidade</span><strong id="des-custo-ocioso">-</strong></li>
+            <li class="total perda"><span>Perda total estimada (defeitos + ociosidade)</span><strong id="des-total">-</strong></li>
+            <li><span>Capacidade excedente (peças a mais)</span><strong id="des-excedente">-</strong></li>
+            <li><span>Custo se essas peças fossem produzidas sem pedido</span><strong id="des-custo-excedente">-</strong></li>
+          </ul>
+          <p class="texto">
+            Considera máquinas e operadores reservados para o pedido durante todo o prazo.
+            O custo das peças a mais é uma alternativa à ociosidade, por isso não entra na perda total.
+          </p>
+        </div>
+
+        <div id="area-cenarios">
+          <h3>Comparação de cenários</h3>
+          <p id="cenario-conclusao"></p>
+          <div class="tabela-rolagem">
+            <table>
+              <thead>
+                <tr>
+                  <th>Máquinas</th>
+                  <th>Dias</th>
+                  <th>Cumpre?</th>
+                  <th>Ociosidade</th>
+                  <th>Custo total</th>
+                  <th>Vs. seu cenário</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-cenarios">
+              </tbody>
+            </table>
+          </div>
+          <p class="texto">Custo total = custo de produção + custo da ociosidade.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/simulador.js"></script>
+</body>
+</html>
