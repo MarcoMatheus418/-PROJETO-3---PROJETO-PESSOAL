@@ -1,13 +1,4 @@
-// Dados e funções que mais de uma página usa
-
-// ---------- PRODUTOS ----------
-
-// Nome com que a lista fica guardada no navegador
 const chave = "produtosV2";
-
-// Peças que já vêm cadastradas (valores de referência, editáveis)
-// ciclo = segundos por peça | taxa = peças por hora (3600 / ciclo)
-// refugo = porcentagem de peças que saem com defeito
 const produtosPadrao = [
   {
     nome: "Eixo de transmissão Ø25 × 200 mm",
@@ -81,26 +72,21 @@ const produtosPadrao = [
   }
 ];
 
-// Lê a lista guardada no navegador
 function carregarProdutos() {
   const salvo = localStorage.getItem(chave);
 
-  // Se ainda não tem nada salvo, guarda a lista padrão
   if (salvo === null) {
     salvarProdutos(produtosPadrao);
     return produtosPadrao;
   }
 
-  // O LocalStorage só guarda texto, então convertemos de volta para lista
   return JSON.parse(salvo);
 }
 
-// Guarda a lista no navegador (convertendo para texto)
 function salvarProdutos(lista) {
   localStorage.setItem(chave, JSON.stringify(lista));
 }
 
-// Devolve a taxa de refugo da peça (peças antigas, sem esse campo, contam como 0%)
 function obterRefugo(produto) {
   if (produto.refugo === undefined) {
     return 0;
@@ -109,7 +95,6 @@ function obterRefugo(produto) {
   return produto.refugo;
 }
 
-// Calcula o custo de fabricar UMA peça
 function calcularCustoPeca(produto) {
   const horasPorPeca = produto.ciclo / 3600;
 
@@ -125,16 +110,13 @@ function calcularCustoPeca(produto) {
   };
 }
 
-// Transforma um número em dinheiro (ex: 14.4 vira R$ 14,40)
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-// ---------- HISTÓRICO ----------
 
 const chaveHistorico = "historico";
 
-// Lê o histórico guardado (se não existir, devolve uma lista vazia)
 function carregarHistorico() {
   const salvo = localStorage.getItem(chaveHistorico);
 
@@ -145,17 +127,14 @@ function carregarHistorico() {
   return JSON.parse(salvo);
 }
 
-// Guarda o histórico no navegador
 function salvarHistorico(lista) {
   localStorage.setItem(chaveHistorico, JSON.stringify(lista));
 }
 
-// Coloca uma simulação nova no começo da lista
 function adicionarAoHistorico(registro) {
   const lista = carregarHistorico();
   lista.unshift(registro);
 
-  // Guarda só as 30 mais recentes
   while (lista.length > 30) {
     lista.pop();
   }

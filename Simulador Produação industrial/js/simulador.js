@@ -1,4 +1,3 @@
-// Pegando os elementos da página
 const selectProduto = document.getElementById("produto");
 const inputPedido = document.getElementById("pedido");
 const inputMaquinas = document.getElementById("maquinas");
@@ -7,14 +6,12 @@ const inputEficiencia = document.getElementById("eficiencia");
 const inputDias = document.getElementById("dias");
 const inputOperadores = document.getElementById("operadores");
 
-// Campos da área "Ajustar custos"
 const inputCiclo = document.getElementById("ciclo");
 const inputRefugo = document.getElementById("refugo");
 const inputPrecoMaterial = document.getElementById("preco-material");
 const inputCustoMO = document.getElementById("custo-mo");
 const inputCustoMaquina = document.getElementById("custo-maquina");
 
-// Ficha técnica da peça
 const ficha = document.getElementById("ficha");
 const fichaEspecificacao = document.getElementById("ficha-especificacao");
 const fichaProcesso = document.getElementById("ficha-processo");
@@ -38,7 +35,6 @@ const solMaquinas = document.getElementById("sol-maquinas");
 const solHoras = document.getElementById("sol-horas");
 const solDias = document.getElementById("sol-dias");
 
-// Custos do pedido
 const areaCustos = document.getElementById("area-custos");
 const resMaterial = document.getElementById("res-material");
 const resMO = document.getElementById("res-mo");
@@ -48,7 +44,6 @@ const resCustoPeca = document.getElementById("res-custo-peca");
 const resHorasMaquina = document.getElementById("res-horas-maquina");
 const resTempo = document.getElementById("res-tempo");
 
-// Análise de desperdício
 const areaDesperdicio = document.getElementById("area-desperdicio");
 const desBoas = document.getElementById("des-boas");
 const desProduzir = document.getElementById("des-produzir");
@@ -60,27 +55,22 @@ const desTotal = document.getElementById("des-total");
 const desExcedente = document.getElementById("des-excedente");
 const desCustoExcedente = document.getElementById("des-custo-excedente");
 
-// Comparação de cenários
 const areaCenarios = document.getElementById("area-cenarios");
 const cenarioConclusao = document.getElementById("cenario-conclusao");
 const corpoCenarios = document.getElementById("corpo-cenarios");
 
-// Lista de peças cadastrada na página Produtos
 const listaProdutos = carregarProdutos();
 
-// Arredonda para cima, ignorando erros minúsculos de cálculo do computador
 function arredondarParaCima(valor) {
   return Math.ceil(valor - 0.000001);
 }
 
-// Cria uma célula (td) com um texto dentro
 function criarCelula(texto) {
   const celula = document.createElement("td");
   celula.textContent = texto;
   return celula;
 }
 
-// Cria uma opção no select para cada peça da lista
 function preencherProdutos() {
   for (let i = 0; i < listaProdutos.length; i++) {
     const opcao = document.createElement("option");
@@ -92,12 +82,10 @@ function preencherProdutos() {
 
 preencherProdutos();
 
-// Mostra a ficha da peça e preenche os campos que o usuário pode ajustar
 function aplicarProduto(posicao) {
   const produto = listaProdutos[posicao];
   const refugo = obterRefugo(produto);
 
-  // Ficha técnica
   fichaEspecificacao.textContent = produto.especificacao;
   fichaProcesso.textContent = produto.processo;
   fichaMaterial.textContent = produto.material;
@@ -107,7 +95,6 @@ function aplicarProduto(posicao) {
   fichaRefugo.textContent = refugo.toLocaleString("pt-BR") + "%";
   ficha.style.display = "block";
 
-  // Valores que já vêm preenchidos (o usuário pode mudar)
   inputOperadores.value = produto.operadores;
   inputCiclo.value = produto.ciclo;
   inputRefugo.value = refugo;
@@ -116,7 +103,6 @@ function aplicarProduto(posicao) {
   inputCustoMaquina.value = produto.custoMaquina;
 }
 
-// Quando escolher uma peça, mostra a ficha
 selectProduto.addEventListener("change", function () {
   const escolhido = selectProduto.value;
 
@@ -133,7 +119,6 @@ selectProduto.addEventListener("change", function () {
   }
 });
 
-// Função principal: faz os cálculos e mostra o resultado
 function calcular() {
   mensagemErro.textContent = "";
 
@@ -149,13 +134,11 @@ function calcular() {
   const custoMO = Number(inputCustoMO.value);
   const custoMaquina = Number(inputCustoMaquina.value);
 
-  // Validação: a peça precisa estar escolhida
   if (selectProduto.value === "") {
     mensagemErro.textContent = "Selecione uma peça. Se a lista estiver vazia, cadastre na página Produtos.";
     return;
   }
 
-  // Validação: campo vazio vira 0, então cai aqui também
   if (pedido <= 0 || maquinas <= 0 || horas <= 0 || eficiencia <= 0 || dias <= 0 || operadores <= 0) {
     mensagemErro.textContent = "Preencha todos os campos com valores maiores que zero.";
     return;
@@ -183,11 +166,9 @@ function calcular() {
 
   const produto = listaProdutos[selectProduto.value];
 
-  // Cálculos de produção
   const fator = eficiencia / 100;
   const pecasPorHora = 3600 / ciclo;
 
-  // Para entregar o pedido com peças boas, é preciso fabricar um pouco mais (por causa dos defeitos)
   const pecasProduzir = arredondarParaCima(pedido / (1 - refugo / 100));
   const pecasPerdidas = pecasProduzir - pedido;
 
@@ -197,7 +178,6 @@ function calcular() {
   const viavel = capacidadeTotal + 0.0001 >= pecasProduzir;
   const diferenca = Math.abs(capacidadeTotal - pecasProduzir);
 
-  // Cálculos de custo (tudo em cima das peças que precisam ser fabricadas)
   const horasMaquina = (pecasProduzir * ciclo / 3600) / fator;
   const custoMaterial = pecasProduzir * produto.materialKg * precoMaterial;
   const custoMaoDeObra = horasMaquina * operadores * custoMO;
@@ -207,7 +187,6 @@ function calcular() {
   const custoPorPecaProduzida = custoProducao / pecasProduzir;
   const tempoProducao = horasMaquina / maquinas;
 
-  // Cálculos de desperdício
   const custoPerdaDefeito = pecasPerdidas * custoPorPecaProduzida;
   const custoHoraOciosa = custoMaquina + operadores * custoMO;
 
@@ -223,17 +202,14 @@ function calcular() {
   const custoExcedente = pecasExcedentes * custoPorPecaProduzida;
   const perdaTotal = custoPerdaDefeito + custoOciosidade;
 
-  // Mostrando os números nos indicadores
   resCapacidade.textContent = Math.floor(capacidadeDiaria).toLocaleString("pt-BR") + " peças/dia";
   resPrazo.textContent = diasNecessarios + " dias";
   resTotal.textContent = Math.floor(capacidadeTotal).toLocaleString("pt-BR") + " peças";
 
-  // Barra de progresso (a barra nunca passa de 100%)
   const percentual = Math.round((capacidadeTotal / pecasProduzir) * 100);
   barra.style.width = Math.min(percentual, 100) + "%";
   barraTexto.textContent = "Capacidade equivale a " + percentual + "% da produção necessária (pedido + defeitos esperados)";
 
-  // Viável ou inviável
   if (viavel) {
     situacao.textContent = "Viável! Sobram " + Math.floor(diferenca).toLocaleString("pt-BR") + " peças de capacidade.";
     situacao.className = "viavel";
@@ -246,7 +222,6 @@ function calcular() {
     mostrarSolucoes(pecasProduzir, pecasPorHora, maquinas, horas, fator, dias, diasNecessarios);
   }
 
-  // Mostrando os custos
   resMaterial.textContent = formatarMoeda(custoMaterial);
   resMO.textContent = formatarMoeda(custoMaoDeObra);
   resMaquina.textContent = formatarMoeda(custoMaquinas);
@@ -256,7 +231,6 @@ function calcular() {
   resTempo.textContent = tempoProducao.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " h";
   areaCustos.style.display = "block";
 
-  // Mostrando a análise de desperdício
   desBoas.textContent = pedido.toLocaleString("pt-BR") + " peças";
   desProduzir.textContent = pecasProduzir.toLocaleString("pt-BR") + " peças";
   desPerdidas.textContent = pecasPerdidas.toLocaleString("pt-BR") + " peças (" + refugo.toLocaleString("pt-BR") + "%)";
@@ -268,10 +242,8 @@ function calcular() {
   desCustoExcedente.textContent = formatarMoeda(custoExcedente);
   areaDesperdicio.style.display = "block";
 
-  // Comparando cenários com números diferentes de máquinas
   mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduzir, horasMaquina, custoProducao, custoHoraOciosa);
 
-  // Guarda a simulação no histórico (fora do if/else, vale para os dois casos)
   const registro = {
     data: new Date().toLocaleString("pt-BR"),
     produto: produto.nome,
@@ -284,7 +256,6 @@ function calcular() {
   adicionarAoHistorico(registro);
 }
 
-// Mostra as três saídas quando o pedido é inviável
 function mostrarSolucoes(pecasProduzir, pecasPorHora, maquinas, horas, fator, dias, diasNecessarios) {
   const maquinasNecessarias = arredondarParaCima(pecasProduzir / (pecasPorHora * horas * fator * dias));
   const horasNecessarias = pecasProduzir / (maquinas * pecasPorHora * fator * dias);
@@ -303,11 +274,9 @@ function mostrarSolucoes(pecasProduzir, pecasPorHora, maquinas, horas, fator, di
   comoResolver.style.display = "block";
 }
 
-// Compara o seu número de máquinas com outros e mostra qual sai mais barato
 function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduzir, horasMaquina, custoProducao, custoHoraOciosa) {
   corpoCenarios.innerHTML = "";
 
-  // Menor número de máquinas que ainda cumpre o prazo
   const producaoPorMaquina = pecasPorHora * horas * fator * dias;
   let minimo = arredondarParaCima(pecasProduzir / producaoPorMaquina);
 
@@ -315,7 +284,6 @@ function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduz
     minimo = 1;
   }
 
-  // Quantidades que vamos comparar: o mínimo, mais duas e a que o usuário informou
   const quantidades = [minimo, minimo + 1, minimo + 2];
 
   if (!quantidades.includes(maquinas)) {
@@ -326,7 +294,6 @@ function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduz
     return a - b;
   });
 
-  // Calcula cada cenário
   const cenarios = [];
 
   for (let i = 0; i < quantidades.length; i++) {
@@ -348,7 +315,6 @@ function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduz
     });
   }
 
-  // Procura o cenário mais barato (entre os que cumprem o prazo) e o cenário do usuário
   let melhor = null;
   let atual = null;
 
@@ -362,7 +328,6 @@ function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduz
     }
   }
 
-  // Frase de conclusão
   if (melhor === null) {
     cenarioConclusao.textContent = "Nenhum dos cenários comparados cumpre o prazo.";
   } else if (melhor.maquinas === maquinas) {
@@ -374,7 +339,6 @@ function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduz
     cenarioConclusao.textContent = "Seu cenário não cumpre o prazo. O mais econômico que cumpre é com " + melhor.maquinas + " máquinas (custo total de " + formatarMoeda(melhor.total) + ").";
   }
 
-  // Desenha a tabela
   for (let i = 0; i < cenarios.length; i++) {
     const c = cenarios[i];
     const linha = document.createElement("tr");
@@ -398,7 +362,6 @@ function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduz
       textoTotal = formatarMoeda(c.total);
     }
 
-    // Comparação com o cenário do usuário
     let textoDiferenca = "-";
 
     if (c === atual) {
@@ -428,14 +391,12 @@ function mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduz
   areaCenarios.style.display = "block";
 }
 
-// Botão que preenche um exemplo e já calcula
 function carregarExemplo() {
   if (listaProdutos.length === 0) {
     mensagemErro.textContent = "Cadastre pelo menos uma peça na página Produtos para usar o exemplo.";
     return;
   }
 
-  // Usa a primeira peça da lista
   selectProduto.value = 0;
   aplicarProduto(0);
 
@@ -448,7 +409,6 @@ function carregarExemplo() {
   calcular();
 }
 
-// Botão que limpa tudo
 function limpar() {
   selectProduto.value = "";
   inputPedido.value = "";
@@ -479,7 +439,6 @@ function limpar() {
   areaCenarios.style.display = "none";
 }
 
-// Ligando os botões às funções
 document.getElementById("btn-calcular").addEventListener("click", calcular);
 document.getElementById("btn-exemplo").addEventListener("click", carregarExemplo);
 document.getElementById("btn-limpar").addEventListener("click", limpar);
