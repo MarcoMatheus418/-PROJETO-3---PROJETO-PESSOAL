@@ -1,15 +1,3 @@
-/* PALETA DE CORES (se quiser personalizar, troque os códigos aqui)
-   Menu lateral ........ #0f1b2d (azul-marinho escuro)
-   Destaque ............ #f59e0b (âmbar)
-   Botão principal ..... #1d4ed8 (azul)
-   Fundo da página ..... #f1f5f9 (cinza azulado claro)
-   Bordas .............. #e2e8f0
-   Texto principal ..... #0f172a
-   Texto secundário .... #64748b
-   Sucesso ............. #16a34a  |  Erro ............. #dc2626
-*/
-
-/* ---------- CONFIGURAÇÃO GERAL ---------- */
 * {
   box-sizing: border-box;
 }
@@ -21,7 +9,6 @@ body {
   color: #0f172a;
 }
 
-/* ---------- MENU LATERAL ---------- */
 #menu {
   position: fixed;
   top: 0;
@@ -61,14 +48,12 @@ body {
   color: white;
 }
 
-/* Página atual destacada */
 #menu a.ativo {
   background-color: #1a2b45;
   color: white;
   border-left-color: #f59e0b;
 }
 
-/* ---------- ÁREA DE CONTEÚDO ---------- */
 #conteudo {
   margin-left: 230px;
 }
@@ -98,7 +83,6 @@ main {
   align-items: flex-start;
 }
 
-/* Painéis brancos */
 .painel {
   flex: 1;
   background-color: white;
@@ -115,7 +99,6 @@ main {
   border-left: 4px solid #f59e0b;
 }
 
-/* ---------- FORMULÁRIOS ---------- */
 label {
   display: block;
   margin-top: 14px;
@@ -148,7 +131,6 @@ input:focus, select:focus {
   margin-top: 10px;
 }
 
-/* ---------- BOTÕES ---------- */
 .botoes {
   margin-top: 18px;
 }
@@ -182,7 +164,6 @@ button.secundario:hover {
   border-color: #94a3b8;
 }
 
-/* Botão de excluir (nas tabelas) */
 button.excluir {
   margin: 0;
   padding: 5px 10px;
@@ -197,7 +178,12 @@ button.excluir:hover {
   border-color: #dc2626;
 }
 
-/* Link com aparência de botão (usado na página Início) */
+button.editar {
+  margin: 0 5px 0 0;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
 .botao-link {
   display: inline-block;
   padding: 10px 18px;
@@ -213,9 +199,6 @@ button.excluir:hover {
   background-color: #1e40af;
 }
 
-/* ---------- PÁGINA DO SIMULADOR ---------- */
-
-/* Caixa de situação: neutra, viável ou inviável */
 #situacao {
   padding: 15px;
   border-radius: 6px;
@@ -237,7 +220,10 @@ button.excluir:hover {
   border-left-color: #dc2626;
 }
 
-/* Indicadores (também usados no Histórico e no Início) */
+#formulario .botoes + .texto {
+  margin-top: 12px;
+}
+
 .indicadores {
   display: flex;
   gap: 10px;
@@ -253,7 +239,6 @@ button.excluir:hover {
   border-radius: 5px;
 }
 
-/* Cada indicador com uma cor de topo diferente */
 .indicador:nth-child(2) {
   border-top-color: #f59e0b;
 }
@@ -277,7 +262,6 @@ button.excluir:hover {
   color: #0f172a;
 }
 
-/* Barra de progresso */
 #area-barra {
   margin-top: 22px;
   font-size: 14px;
@@ -307,7 +291,6 @@ button.excluir:hover {
   background-color: #dc2626;
 }
 
-/* Caixa "Como resolver": escondida no começo, o JavaScript mostra depois */
 #como-resolver {
   display: none;
   margin-top: 22px;
@@ -335,9 +318,6 @@ button.excluir:hover {
   margin-bottom: 6px;
 }
 
-/* ---------- SIMULADOR: FICHA, AJUSTES, CUSTOS E DESPERDÍCIO ---------- */
-
-/* Ficha técnica da peça escolhida */
 #ficha {
   margin-top: 15px;
   padding: 4px 15px;
@@ -353,7 +333,6 @@ button.excluir:hover {
   border-bottom: none;
 }
 
-/* Área "Ajustar custos" que abre e fecha */
 #ajuste-custos {
   margin-top: 18px;
   padding: 12px 14px;
@@ -373,7 +352,7 @@ button.excluir:hover {
   margin-top: 10px;
 }
 
-/* Blocos de resultado: escondidos até calcular */
+#area-grafico,
 #area-custos,
 #area-desperdicio,
 #area-cenarios {
@@ -381,6 +360,7 @@ button.excluir:hover {
   margin-top: 22px;
 }
 
+#area-grafico h3,
 #area-custos h3,
 #area-desperdicio h3,
 #area-cenarios h3 {
@@ -399,18 +379,18 @@ button.excluir:hover {
   font-weight: bold;
 }
 
-/* Valores de perda em vermelho */
 .detalhes li.perda strong {
   color: #b91c1c;
 }
 
+#area-grafico .texto,
 #area-desperdicio .texto,
 #area-cenarios .texto {
   margin-top: 10px;
   font-size: 13px;
 }
 
-/* Comparação de cenários */
+#grafico-conclusao,
 #cenario-conclusao {
   margin: 0 0 12px 0;
   padding: 10px 12px;
@@ -422,14 +402,67 @@ button.excluir:hover {
   font-weight: 600;
 }
 
-/* Linha do melhor cenário */
+.grafico {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.grafico .dia {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grafico .valor {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.grafico .barra-area {
+  width: 100%;
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  border-top: 2px dashed #f59e0b;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.grafico .barra-dia {
+  width: 100%;
+  background-color: #1d4ed8;
+  border-radius: 3px 3px 0 0;
+  transition: height 0.4s;
+}
+
+.grafico .barra-dia.concluido {
+  background-color: #16a34a;
+}
+
+.grafico .barra-dia.atrasado {
+  background-color: #dc2626;
+}
+
+.grafico .rotulo {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.grafico .dia.prazo .rotulo {
+  font-weight: 700;
+  color: #b45309;
+}
+
 tr.melhor td,
 tr.melhor:hover td {
   background-color: #dcfce7;
   font-weight: 600;
 }
 
-/* ---------- TABELAS ---------- */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -455,7 +488,6 @@ tr:hover td {
   background-color: #f8fafc;
 }
 
-/* ---------- PÁGINA DE PRODUTOS ---------- */
 #form-produto {
   flex: 1;
 }
@@ -464,7 +496,6 @@ tr:hover td {
   flex: 2;
 }
 
-/* ---------- PÁGINA DE HISTÓRICO ---------- */
 #painel-historico .indicadores {
   margin-bottom: 20px;
 }
@@ -474,7 +505,6 @@ tr:hover td {
   margin-top: 10px;
 }
 
-/* Etiquetas de resultado */
 .etiqueta {
   display: inline-block;
   padding: 3px 10px;
@@ -493,9 +523,6 @@ tr:hover td {
   color: #991b1b;
 }
 
-/* ---------- PÁGINA INÍCIO ---------- */
-
-/* Painéis um embaixo do outro */
 main.coluna {
   flex-direction: column;
   align-items: stretch;
@@ -505,7 +532,6 @@ main.coluna > .painel {
   flex: none;
 }
 
-/* Dois painéis lado a lado */
 .linha {
   display: flex;
   gap: 20px;
@@ -519,7 +545,6 @@ main.coluna > .painel {
   line-height: 1.6;
 }
 
-/* Lista de detalhes (última simulação, ficha da peça, custos) */
 .detalhes {
   display: none;
   list-style: none;
@@ -544,7 +569,6 @@ main.coluna > .painel {
   text-align: right;
 }
 
-/* Passos e fórmulas */
 .passos {
   margin: 0 0 20px 0;
   padding-left: 20px;
@@ -568,7 +592,6 @@ main.coluna > .painel {
   color: #0f172a;
 }
 
-/* ---------- TELAS MENORES ---------- */
 @media (max-width: 900px) {
   main {
     flex-direction: column;

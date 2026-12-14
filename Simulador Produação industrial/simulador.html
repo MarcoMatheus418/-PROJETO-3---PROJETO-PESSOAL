@@ -91,12 +91,17 @@
           <button id="btn-exemplo" class="secundario">Carregar exemplo</button>
           <button id="btn-limpar" class="secundario">Limpar</button>
         </div>
+
+        <p class="texto">
+          Os resultados atualizam enquanto você digita.
+          Clique em Calcular para registrar a simulação no histórico.
+        </p>
       </section>
 
       <section class="painel" id="resultado">
         <h2>Resultado</h2>
 
-        <div id="situacao">Preencha os dados e clique em Calcular.</div>
+        <div id="situacao">Preencha os dados para ver o resultado.</div>
 
         <div class="indicadores">
           <div class="indicador">
@@ -118,6 +123,16 @@
           <div id="barra-fundo">
             <div id="barra"></div>
           </div>
+        </div>
+
+        <div id="area-grafico">
+          <h3>Produção acumulada por dia</h3>
+          <p id="grafico-conclusao"></p>
+          <div class="grafico" id="grafico"></div>
+          <p class="texto">
+            Cada barra mostra a produção acumulada até o dia, em relação à meta (linha tracejada).
+            Verde: meta atingida. Vermelho: dias depois do prazo.
+          </p>
         </div>
 
         <div id="como-resolver">

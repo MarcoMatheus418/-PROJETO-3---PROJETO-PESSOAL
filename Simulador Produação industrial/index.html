@@ -89,11 +89,12 @@
 
           <h3>Fórmulas utilizadas</h3>
           <p class="formula">Peças por hora = 3600 ÷ tempo de ciclo (segundos)</p>
+          <p class="formula">Peças a produzir = pedido ÷ (1 − refugo), arredondado para cima</p>
           <p class="formula">Capacidade diária = máquinas × peças/hora × horas por dia × eficiência</p>
-          <p class="formula">Dias necessários = pedido ÷ capacidade diária (arredondado para cima)</p>
-          <p class="formula">Horas de máquina = pedido × ciclo ÷ 3600 ÷ eficiência</p>
+          <p class="formula">Dias necessários = peças a produzir ÷ capacidade diária (arredondado para cima)</p>
+          <p class="formula">Horas de máquina = peças a produzir × ciclo ÷ 3600 ÷ eficiência</p>
           <p class="formula">Custo total = material + mão de obra + máquinas</p>
-          <p class="formula">Viável quando a capacidade até a entrega é maior ou igual ao pedido</p>
+          <p class="formula">Viável quando a capacidade até a entrega é maior ou igual às peças a produzir</p>
         </section>
       </div>
 

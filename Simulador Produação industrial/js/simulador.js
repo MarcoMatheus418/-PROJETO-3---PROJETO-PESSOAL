@@ -30,6 +30,10 @@ const resTotal = document.getElementById("res-total");
 const barra = document.getElementById("barra");
 const barraTexto = document.getElementById("barra-texto");
 
+const areaGrafico = document.getElementById("area-grafico");
+const graficoConclusao = document.getElementById("grafico-conclusao");
+const grafico = document.getElementById("grafico");
+
 const comoResolver = document.getElementById("como-resolver");
 const solMaquinas = document.getElementById("sol-maquinas");
 const solHoras = document.getElementById("sol-horas");
@@ -103,23 +107,33 @@ function aplicarProduto(posicao) {
   inputCustoMaquina.value = produto.custoMaquina;
 }
 
-selectProduto.addEventListener("change", function () {
-  const escolhido = selectProduto.value;
+function limparResultados() {
+  situacao.textContent = "Preencha os dados para ver o resultado.";
+  situacao.className = "";
+  resCapacidade.textContent = "-";
+  resPrazo.textContent = "-";
+  resTotal.textContent = "-";
+  barra.style.width = "0%";
+  barra.className = "";
+  barraTexto.textContent = "Capacidade em relação à produção necessária";
+  areaGrafico.style.display = "none";
+  comoResolver.style.display = "none";
+  areaCustos.style.display = "none";
+  areaDesperdicio.style.display = "none";
+  areaCenarios.style.display = "none";
+}
 
-  if (escolhido === "") {
-    ficha.style.display = "none";
-    inputOperadores.value = "";
-    inputCiclo.value = "";
-    inputRefugo.value = "";
-    inputPrecoMaterial.value = "";
-    inputCustoMO.value = "";
-    inputCustoMaquina.value = "";
-  } else {
-    aplicarProduto(escolhido);
+function recusar(texto, modoAutomatico, avisar) {
+  limparResultados();
+
+  // No modo manual sempre mostra o erro. No automático, só quando o valor
+  // digitado é inválido (e não quando o campo ainda está vazio).
+  if (!modoAutomatico || avisar) {
+    mensagemErro.textContent = texto;
   }
-});
+}
 
-function calcular() {
+function calcular(modoAutomatico) {
   mensagemErro.textContent = "";
 
   const pedido = Number(inputPedido.value);
@@ -135,32 +149,37 @@ function calcular() {
   const custoMaquina = Number(inputCustoMaquina.value);
 
   if (selectProduto.value === "") {
-    mensagemErro.textContent = "Selecione uma peça. Se a lista estiver vazia, cadastre na página Produtos.";
+    recusar("Selecione uma peça. Se a lista estiver vazia, cadastre na página Produtos.", modoAutomatico);
     return;
   }
 
   if (pedido <= 0 || maquinas <= 0 || horas <= 0 || eficiencia <= 0 || dias <= 0 || operadores <= 0) {
-    mensagemErro.textContent = "Preencha todos os campos com valores maiores que zero.";
+    recusar("Preencha todos os campos com valores maiores que zero.", modoAutomatico);
     return;
   }
 
   if (ciclo <= 0 || precoMaterial <= 0 || custoMO <= 0 || custoMaquina <= 0) {
-    mensagemErro.textContent = "Os campos da área Ajustar custos devem ser maiores que zero (o refugo pode ser zero).";
+    recusar("Os campos da área Ajustar custos devem ser maiores que zero (o refugo pode ser zero).", modoAutomatico);
     return;
   }
 
   if (refugo < 0 || refugo >= 100) {
-    mensagemErro.textContent = "A taxa de refugo deve estar entre 0 e 99,9%.";
+    recusar("A taxa de refugo deve estar entre 0 e 99,9%.", modoAutomatico, true);
     return;
   }
 
   if (eficiencia > 100) {
-    mensagemErro.textContent = "A eficiência não pode ser maior que 100%.";
+    recusar("A eficiência não pode ser maior que 100%.", modoAutomatico, true);
     return;
   }
 
   if (horas > 24) {
-    mensagemErro.textContent = "Um dia tem no máximo 24 horas de trabalho.";
+    recusar("Um dia tem no máximo 24 horas de trabalho.", modoAutomatico, true);
+    return;
+  }
+
+  if (!Number.isInteger(pedido) || !Number.isInteger(maquinas) || !Number.isInteger(dias)) {
+    recusar("Pedido, máquinas e dias devem ser números inteiros.", modoAutomatico, true);
     return;
   }
 
@@ -206,7 +225,7 @@ function calcular() {
   resPrazo.textContent = diasNecessarios + " dias";
   resTotal.textContent = Math.floor(capacidadeTotal).toLocaleString("pt-BR") + " peças";
 
-  const percentual = Math.round((capacidadeTotal / pecasProduzir) * 100);
+  const percentual = Math.floor((capacidadeTotal / pecasProduzir) * 100 + 0.0001);
   barra.style.width = Math.min(percentual, 100) + "%";
   barraTexto.textContent = "Capacidade equivale a " + percentual + "% da produção necessária (pedido + defeitos esperados)";
 
@@ -221,6 +240,8 @@ function calcular() {
     barra.className = "falha";
     mostrarSolucoes(pecasProduzir, pecasPorHora, maquinas, horas, fator, dias, diasNecessarios);
   }
+
+  mostrarGrafico(capacidadeDiaria, pecasProduzir, dias, diasNecessarios);
 
   resMaterial.textContent = formatarMoeda(custoMaterial);
   resMO.textContent = formatarMoeda(custoMaoDeObra);
@@ -244,16 +265,98 @@ function calcular() {
 
   mostrarCenarios(maquinas, pecasPorHora, horas, fator, dias, pecasProduzir, horasMaquina, custoProducao, custoHoraOciosa);
 
-  const registro = {
-    data: new Date().toLocaleString("pt-BR"),
-    produto: produto.nome,
-    pedido: pedido,
-    maquinas: maquinas,
-    dias: dias,
-    viavel: viavel,
-    custoTotal: custoProducao
-  };
-  adicionarAoHistorico(registro);
+  if (!modoAutomatico) {
+    const registro = {
+      data: new Date().toLocaleString("pt-BR"),
+      produto: produto.nome,
+      pedido: pedido,
+      maquinas: maquinas,
+      dias: dias,
+      viavel: viavel,
+      custoTotal: custoProducao
+    };
+    adicionarAoHistorico(registro);
+  }
+}
+
+function mostrarGrafico(capacidadeDiaria, pecasProduzir, dias, diasNecessarios) {
+  grafico.innerHTML = "";
+
+  let diasMostrar = Math.max(Math.ceil(dias), diasNecessarios);
+  let cortado = false;
+
+  if (diasMostrar > 31) {
+    diasMostrar = 31;
+    cortado = true;
+  }
+
+  for (let d = 1; d <= diasMostrar; d++) {
+    const acumulado = Math.min(capacidadeDiaria * d, pecasProduzir);
+    const percentual = (acumulado / pecasProduzir) * 100;
+
+    const coluna = document.createElement("div");
+    coluna.className = "dia";
+
+    if (d === dias) {
+      coluna.className = "dia prazo";
+    }
+
+    coluna.title = "Dia " + d + ": " + Math.floor(acumulado).toLocaleString("pt-BR") + " de " + pecasProduzir.toLocaleString("pt-BR") + " peças";
+
+    const valor = document.createElement("span");
+    valor.className = "valor";
+    valor.textContent = Math.floor(percentual + 0.0001) + "%";
+
+    const area = document.createElement("div");
+    area.className = "barra-area";
+
+    const barraDia = document.createElement("div");
+    barraDia.className = "barra-dia";
+    barraDia.style.height = percentual + "%";
+
+    if (acumulado >= pecasProduzir - 0.0001) {
+      barraDia.className = "barra-dia concluido";
+    }
+
+    if (d > dias) {
+      barraDia.className = "barra-dia atrasado";
+    }
+
+    area.appendChild(barraDia);
+
+    const rotulo = document.createElement("span");
+    rotulo.className = "rotulo";
+
+    if (diasMostrar <= 10) {
+      rotulo.textContent = "Dia " + d;
+    } else {
+      rotulo.textContent = d;
+    }
+
+    coluna.appendChild(valor);
+    coluna.appendChild(area);
+    coluna.appendChild(rotulo);
+    grafico.appendChild(coluna);
+  }
+
+  let texto = "";
+
+  if (diasNecessarios <= dias) {
+    texto = "A produção necessária (" + pecasProduzir.toLocaleString("pt-BR") + " peças) fica pronta no dia " + diasNecessarios + ", de " + dias + " dias disponíveis.";
+
+    if (diasNecessarios < dias) {
+      texto = texto + " Sobram " + (dias - diasNecessarios) + " dia(s).";
+    }
+  } else {
+    texto = "A produção necessária (" + pecasProduzir.toLocaleString("pt-BR") + " peças) só fica pronta no dia " + diasNecessarios + ", " + (diasNecessarios - dias) + " dia(s) depois do prazo de " + dias + " dias.";
+  }
+
+  if (cortado) {
+    texto = texto + " (O gráfico mostra os 31 primeiros dias.)";
+  }
+
+  graficoConclusao.textContent = texto;
+  areaGrafico.style.display = "block";
 }
 
 function mostrarSolucoes(pecasProduzir, pecasPorHora, maquinas, horas, fator, dias, diasNecessarios) {
@@ -406,7 +509,7 @@ function carregarExemplo() {
   inputEficiencia.value = 85;
   inputDias.value = 5;
 
-  calcular();
+  calcular(false);
 }
 
 function limpar() {
@@ -425,20 +528,50 @@ function limpar() {
 
   ficha.style.display = "none";
   mensagemErro.textContent = "";
-  situacao.textContent = "Preencha os dados e clique em Calcular.";
-  situacao.className = "";
-  resCapacidade.textContent = "-";
-  resPrazo.textContent = "-";
-  resTotal.textContent = "-";
-  barra.style.width = "0%";
-  barra.className = "";
-  barraTexto.textContent = "Capacidade em relação à produção necessária";
-  comoResolver.style.display = "none";
-  areaCustos.style.display = "none";
-  areaDesperdicio.style.display = "none";
-  areaCenarios.style.display = "none";
+  limparResultados();
 }
 
-document.getElementById("btn-calcular").addEventListener("click", calcular);
+selectProduto.addEventListener("change", function () {
+  const escolhido = selectProduto.value;
+
+  if (escolhido === "") {
+    ficha.style.display = "none";
+    inputOperadores.value = "";
+    inputCiclo.value = "";
+    inputRefugo.value = "";
+    inputPrecoMaterial.value = "";
+    inputCustoMO.value = "";
+    inputCustoMaquina.value = "";
+  } else {
+    aplicarProduto(escolhido);
+  }
+
+  calcular(true);
+});
+
+const camposTempoReal = [
+  inputPedido,
+  inputMaquinas,
+  inputHoras,
+  inputEficiencia,
+  inputDias,
+  inputOperadores,
+  inputCiclo,
+  inputRefugo,
+  inputPrecoMaterial,
+  inputCustoMO,
+  inputCustoMaquina
+];
+
+for (let i = 0; i < camposTempoReal.length; i++) {
+  camposTempoReal[i].addEventListener("input", function () {
+    calcular(true);
+  });
+}
+
+document.getElementById("btn-calcular").addEventListener("click", function () {
+  calcular(false);
+});
+
 document.getElementById("btn-exemplo").addEventListener("click", carregarExemplo);
 document.getElementById("btn-limpar").addEventListener("click", limpar);

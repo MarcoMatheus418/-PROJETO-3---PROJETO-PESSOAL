@@ -80,7 +80,13 @@ function carregarProdutos() {
     return produtosPadrao;
   }
 
-  return JSON.parse(salvo);
+  try {
+    return JSON.parse(salvo);
+  } catch (erro) {
+    // Dados salvos corrompidos: volta para o catálogo padrão
+    salvarProdutos(produtosPadrao);
+    return produtosPadrao;
+  }
 }
 
 function salvarProdutos(lista) {
@@ -124,7 +130,11 @@ function carregarHistorico() {
     return [];
   }
 
-  return JSON.parse(salvo);
+  try {
+    return JSON.parse(salvo);
+  } catch (erro) {
+    return [];
+  }
 }
 
 function salvarHistorico(lista) {
