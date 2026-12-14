@@ -178,12 +178,6 @@ button.excluir:hover {
   border-color: #dc2626;
 }
 
-button.editar {
-  margin: 0 5px 0 0;
-  padding: 5px 10px;
-  font-size: 13px;
-}
-
 .botao-link {
   display: inline-block;
   padding: 10px 18px;
@@ -245,6 +239,14 @@ button.editar {
 
 .indicador:nth-child(3) {
   border-top-color: #0d9488;
+}
+
+.indicador.viavel {
+  border-top-color: #16a34a;
+}
+
+.indicador.inviavel {
+  border-top-color: #dc2626;
 }
 
 .indicador span {
