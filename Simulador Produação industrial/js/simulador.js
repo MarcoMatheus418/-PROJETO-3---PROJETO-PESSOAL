@@ -126,8 +126,6 @@ function limparResultados() {
 function recusar(texto, modoAutomatico, avisar) {
   limparResultados();
 
-  // No modo manual sempre mostra o erro. No automático, só quando o valor
-  // digitado é inválido (e não quando o campo ainda está vazio).
   if (!modoAutomatico || avisar) {
     mensagemErro.textContent = texto;
   }

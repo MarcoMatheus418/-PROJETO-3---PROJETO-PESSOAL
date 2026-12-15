@@ -83,7 +83,6 @@ function carregarProdutos() {
   try {
     return JSON.parse(salvo);
   } catch (erro) {
-    // Dados salvos corrompidos: volta para o catálogo padrão
     salvarProdutos(produtosPadrao);
     return produtosPadrao;
   }
